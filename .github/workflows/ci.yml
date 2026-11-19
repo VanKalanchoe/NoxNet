@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-windows:
+    name: Windows x64 (${{ matrix.config }})
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        config: [ Debug, Release ]
+
+    steps:
+      - name: Checkout NoxNet
+        uses: actions/checkout@v4
+
+      - name: Cache vcpkg packages
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}\vcpkg-cache
+          key: noxnet-vcpkg-${{ runner.os }}-x64-v1
+
+      - name: Install Dependencies (vcpkg packages)
+        shell: cmd
+        run: |
+          if not exist "%TEMP%\vcpkg-cache" mkdir "%TEMP%\vcpkg-cache"
+          set "VCPKG_BINARY_SOURCES=clear;files,%TEMP%\vcpkg-cache,readwrite"
+          "%VCPKG_INSTALLATION_ROOT%\vcpkg.exe" install gamenetworkingsockets glm --triplet=x64-windows
+
+      - name: Configure CMake
+        shell: pwsh
+        run: |
+          $toolchain = "$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake"
+          cmake -S . -B build -A x64 `
+            "-DCMAKE_TOOLCHAIN_FILE=$toolchain" `
+            -DNOXNET_BUILD_TESTS=ON
+
+      - name: Build (${{ matrix.config }})
+        shell: pwsh
+        run: |
+          cmake --build build --config ${{ matrix.config }} --parallel
+
+      - name: Run NoxNetTest
+        shell: pwsh
+        run: |
+          ./build/${{ matrix.config }}/NoxNetTest.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

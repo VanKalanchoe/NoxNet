@@ -1,0 +1,28 @@
+# Build directories
+/build/
+/build_*/
+/out/
+
+# IDE / Editor caches
+/.vs/
+/.vscode/
+/.cache/
+*.sln
+*.slnx
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+
+# Populated by scripts/install_dependencies.bat
+/vendors/*
+!/vendors/.gitkeep
+
+# Compiled binaries & artifacts
+*.bin
+*.pdb
+*.ilk
+*.obj
+*.lib
+*.dll
+*.exe
+*.exp

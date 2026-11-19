@@ -1,0 +1,22 @@
+#pragma once
+
+// Umbrella header for the standalone NoxNet C++20 networking library.
+#include "NoxNet/NetTypes.h"
+#include "NoxNet/NetLog.h"
+#include "NoxNet/NetBuffer.h"
+#include "NoxNet/NetProtocol.h"
+#include "NoxNet/NetTransport.h"
+#include "NoxNet/GnsTransport.h"
+#include "NoxNet/LoopbackTransport.h"
+#include "NoxNet/NetClient.h"
+#include "NoxNet/NetServer.h"
+#include "NoxNet/NetQuantize.h"
+#include "NoxNet/NetSnapshot.h"
+#include "NoxNet/NetPrediction.h"
+#include "NoxNet/NetRelevancy.h"
+#include "NoxNet/NetLagCompensation.h"
+#include "NoxNet/NetPhysicsReplication.h"
+#include "NoxNet/NetAnimation.h"
+#include "NoxNet/INetWorldAdapter.h"
+#include "NoxNet/NetReplication.h"
+#include "NoxNet/NetSession.h"
