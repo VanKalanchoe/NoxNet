@@ -44,4 +44,4 @@ target_link_libraries(YourTarget PRIVATE NoxNet::NoxNet)
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
