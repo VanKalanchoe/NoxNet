@@ -22,6 +22,7 @@ option(NOXNET_BUILD_TESTS "Build standalone NoxNetTest executable" ON)
 # -----------------------------------------------------------------------------
 # Third-Party Dependencies
 # -----------------------------------------------------------------------------
+find_package(Threads REQUIRED)
 find_package(glm CONFIG REQUIRED)
 find_package(GameNetworkingSockets CONFIG REQUIRED)
 
@@ -78,6 +79,7 @@ target_link_libraries(NoxNet
         glm::glm
     PRIVATE
         ${NOXNET_GNS_TARGET}
+        Threads::Threads
 )
 
 # -----------------------------------------------------------------------------
