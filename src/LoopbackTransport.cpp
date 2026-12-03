@@ -5,6 +5,7 @@
 #include <cstdlib>
 #include <format>
 #include <mutex>
+#include <unordered_map>
 #include <vector>
 
 #include "NoxNet/NetLog.h"

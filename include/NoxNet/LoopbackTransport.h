@@ -1,9 +1,9 @@
 #pragma once
 #include "NoxNet/NetTransport.h"
 
+#include <map>
 #include <memory>
 #include <random>
-#include <unordered_map>
 
 // The in-process transport (docs/Networking_Plan_2026-11.md, NET1): a server and its clients in one process -- the editor's Play
 // with clients (NET6), tests -- with no sockets. It behaves like the network one where the session can tell: connections are
@@ -49,7 +49,7 @@ namespace NoxNet
         NetEmulation m_Emulation;
         uint16_t m_ListenPort = 0;
         ConnectionHandle m_NextHandle = 1;
-        std::unordered_map<ConnectionHandle, Connection> m_Connections;
+        std::map<ConnectionHandle, Connection> m_Connections;
         std::mt19937 m_Random;
     };
 }

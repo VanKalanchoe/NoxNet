@@ -1493,7 +1493,9 @@ static void TestWorldAdapterReplication()
     InputFrame input;
     input.Sequence = 1;
     input.Move = glm::vec3(60.0f, 0.0f, 0.0f);
-    clientSession.GetReplication()->SubmitInput(100, input);
+    const ClientId entityOwner = serverWorld.Entities[100].Owner;
+    NetSession& ownerSession = (clientSession.GetClient()->GetWelcome().Client == entityOwner) ? clientSession : clientSession2;
+    ownerSession.GetReplication()->SubmitInput(100, input);
 
     pumpSessions(3.0, [&] { return clientWorld.RpcCount == 1 && clientWorld2.RpcCount == 1 && serverWorld.PredictedSteps == 1; });
     CHECK(clientWorld.RpcCount == 1 && clientWorld2.RpcCount == 1 && clientWorld.LastRpcMethod == 0x777,
